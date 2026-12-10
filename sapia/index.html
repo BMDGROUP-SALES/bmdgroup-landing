@@ -48,8 +48,8 @@
   .brand svg{width:42px;height:44px}
   .brand-name{font-family:var(--serif);font-size:1.55rem;font-weight:700;letter-spacing:.18em;color:var(--white);line-height:1}
   .brand-sub{font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:.25rem}
-  .nav-links{display:flex;align-items:center;gap:1.3rem;list-style:none}
-  .nav-links a{text-decoration:none;white-space:nowrap;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+  .nav-links{display:flex;align-items:center;gap:1.1rem;list-style:none}
+  .nav-links a{text-decoration:none;white-space:nowrap;font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gray)}
   .nav-links a:hover{color:var(--white)}
   .nav-links .btn{color:var(--navy);padding:.6rem 1.1rem;font-size:.75rem}
   .burger{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
@@ -167,10 +167,12 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
   .reveal.on{opacity:1;transform:none}
 
-  @media(max-width:1000px){
-    .nav-links{display:none;position:fixed;inset:0;background:var(--navy);flex-direction:column;justify-content:center;gap:2rem}
+  @media(max-width:1300px){
+    .nav-links{display:none;position:fixed;inset:0;background:var(--navy);flex-direction:column;justify-content:safe center;overflow-y:auto;padding:4rem 0;gap:1.6rem}
     .nav-links.open{display:flex}
     .burger{display:block;z-index:60}
+  }
+  @media(max-width:1000px){
     .pil-grid,.proj-grid,.steps{grid-template-columns:1fr 1fr}
     .col-head,.col-info{grid-template-columns:1fr;gap:2rem}
     footer{grid-template-columns:1fr 1fr}
@@ -260,6 +262,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </a>
   <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="links">
+    <li><a href="/">BMDT Group</a></li>
     <li><a href="#pilares">Nosotros</a></li>
     <li><a href="#proyectos">Proyectos</a></li>
     <li><a href="#colinas">Colinas del Golf</a></li>
@@ -799,7 +802,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div>
     <a href="#inicio" class="brand" style="margin-bottom:1rem"><svg style="width:42px;height:44px"><use href="#temple"/></svg><div><div class="brand-name">SAPIA</div><div class="brand-sub">Grupo Inmobiliario</div></div></a>
     <p>Comercialización de bienes raíces y desarrollo inmobiliario en La Libertad.</p>
-    <p class="group">Parte de BMDT Group</p>
+    <p class="group"><a href="/">Parte de BMDT Group</a></p>
   </div>
   <div>
     <h4>Contacto</h4>
@@ -811,11 +814,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div>
     <h4>Grupo</h4>
     <a href="#proyectos">Nuestros proyectos</a>
-    <a href="/">BMD Consulting · Consultoría comercial</a>
+    <a href="/consulting/">BMD Consulting · Consultoría comercial</a>
     <a href="/servicios/">BMD Servicios Generales</a>
-    <a href="/grupo/">BMDT Group</a>
+    <a href="/">BMDT Group</a>
   </div>
-  <p class="legal">© 2026 Sapia Grupo Inmobiliario · Parte de BMDT GROUP S.A.C. · RUC 20616750012. Imágenes, planos y áreas referenciales, sujetos a cambios por parte de cada desarrollador.</p>
+  <p class="legal">© 2026 Sapia Grupo Inmobiliario · Parte de <a href="/">BMDT GROUP S.A.C.</a> · RUC 20616750012. Imágenes, planos y áreas referenciales, sujetos a cambios por parte de cada desarrollador.</p>
 </footer>
 
 <a class="wa" href="https://wa.me/51915147367?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20los%20proyectos%20de%20Sapia" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
