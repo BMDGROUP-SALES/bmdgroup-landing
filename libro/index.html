@@ -859,7 +859,7 @@
           <div class="section-tag">Capítulo 1 gratis</div>
           <h3 class="lx-title" style="margin-top:0">Del entusiasmo al profesionalismo comercial</h3>
           <p>La reunión que parecía exitosa y terminó en silencio, los cinco errores que la mataron y los números que convierten la venta en un sistema medible.</p>
-          <p>Déjanos tu nombre y WhatsApp: lo lees aquí mismo y te enviamos el PDF.</p>
+          <p>Déjanos tu nombre y WhatsApp: lo lees aquí mismo y descargas el PDF.</p>
           <form id="free-form" novalidate>
             <div class="row2">
               <div><label for="c-name">Nombre</label><input id="c-name" autocomplete="name" placeholder="Tu nombre"/></div>
@@ -868,8 +868,8 @@
             <label class="consent" id="libro-consent" style="margin-top:.8rem;text-transform:none;letter-spacing:0;font-weight:400;font-size:.85rem;color:var(--gray);display:flex;gap:.6rem;align-items:flex-start;line-height:1.5;"><input type="checkbox" id="c-ok" style="width:auto;margin-top:.2rem;accent-color:var(--gold);"/> <span>Acepto la <a href="/privacidad/" target="_blank" style="color:var(--gold);">política de privacidad</a> y que BMD Consulting me contacte.</span></label>
           </form>
           <p class="cap-err" id="c-err" hidden>Escribe tu nombre, un número de 9 dígitos y acepta la política de privacidad.</p>
-          <div><a class="btn-primary" id="c-send" href="#" target="_blank" rel="noopener">Leer el capítulo 1</a></div>
-          <p class="cap-ok" id="c-done" hidden>Listo. Ya puedes leerlo, y en WhatsApp te llega el PDF.</p>
+          <div><a class="btn-primary" id="c-send" href="/libro/capitulo-1-ventas-en-frecuencia.pdf" download="Ventas en Frecuencia - Capitulo 1.pdf" target="_blank" rel="noopener">Descargar el capítulo 1</a></div>
+          <p class="cap-ok" id="c-done" hidden>Listo. Ya puedes leerlo aquí y el PDF se está descargando. ¿Dudas o quieres comentarlo? <a id="c-wa" href="https://wa.me/51922529675" target="_blank" rel="noopener" style="color:var(--gold);">Escríbenos por WhatsApp</a>.</p>
         </div>
         <div>
           <div class="cap-lock" id="cap-lock"><b>Capítulo 1</b><span>Completa tus datos para desbloquear la lectura.</span></div>
@@ -1015,7 +1015,7 @@ var BMD_GA_ID = "";
   var cn=document.getElementById("c-name"),cp=document.getElementById("c-phone"),cs=document.getElementById("c-send");
   if(!cs) return;
   var reader=document.getElementById("reader"),lock=document.getElementById("cap-lock");
-  function upd(){cs.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, BMD Consulting. Soy "+cn.value.trim()+" y quiero recibir el capítulo 1 gratis de Ventas en Frecuencia. Mi WhatsApp: "+cp.value.trim())}
+  function upd(){}
   function open(){reader.hidden=false;lock.hidden=true}
   [cn,cp].forEach(function(e){e.addEventListener("input",upd)});
   cs.addEventListener("click",function(e){
@@ -1065,7 +1065,7 @@ var BMD_GA_ID = "";
   // Mensaje de WhatsApp con el resultado y registro del lead al pedir el capítulo
   var cn=document.getElementById("c-name"),cp=document.getElementById("c-phone"),cs=document.getElementById("c-send");
   if(!cs) return;
-  function wa(){var t=window.BMD_TEST;cs.href="https://wa.me/51922529675?text="+encodeURIComponent("Hola, BMD Consulting. Soy "+cn.value.trim()+" y quiero recibir el capítulo 1 gratis de Ventas en Frecuencia. Mi WhatsApp: "+cp.value.trim()+(t?". Mi resultado del test: "+t.resultado+" ("+t.puntaje+"/10)":""))}
+  function wa(){var t=window.BMD_TEST,cw=document.getElementById("c-wa");if(!cw)return;cw.href="https://wa.me/51922529675?text="+encodeURIComponent("Hola, BMD Consulting. Soy "+cn.value.trim()+" y ya descargué el capítulo 1 de Ventas en Frecuencia. Mi WhatsApp: "+cp.value.trim()+(t?". Mi resultado del test: "+t.resultado+" ("+t.puntaje+"/10)":""))}
   [cn,cp].forEach(function(e){e.addEventListener("input",wa)}); cs.addEventListener("bmd-upd",wa); wa();
   cs.addEventListener("click",function(e){
     if(e.defaultPrevented) return;
