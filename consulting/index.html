@@ -297,6 +297,18 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 .fic b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .fic span{font-size:.92rem;color:var(--fg)}
 @media(max-width:820px){.fic{grid-template-columns:1fr 1fr}}
+/* Novedades y formulario (panel Web de RENATA) */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cms-posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.cms-post{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.cms-post-img{height:190px;background:var(--bg2)}
+.cms-post-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cms-post-body{padding:22px;display:grid;gap:8px}
+.cms-post-date{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cms-post h3{font-size:1.4rem}
+.cms-post p{color:var(--muted)}
+.cms-post-link{color:var(--gold);font-weight:700;text-decoration:none}
+footer .adm{opacity:.55}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "BMD Consulting", "description": "Consultoría estratégica, ventas, marketing, atención al cliente, procesos y talleres in-company para empresas en Trujillo y el norte del Perú.", "url": "https://bmdgroup.org.pe/consulting/", "image": "https://bmdgroup.org.pe/assets/og-consulting.jpg", "logo": "https://bmdgroup.org.pe/assets/bmd-consulting-isotipo.jpg", "telephone": "+51922529675", "email": "direcciongeneral@bmdgroup.org.pe", "address": {"@type": "PostalAddress", "streetAddress": "Calle Las Begonias Mz. 1 Lote 20, Of. 301, Urb. Jardines del Golf", "addressLocality": "Trujillo", "addressRegion": "La Libertad", "addressCountry": "PE"}, "areaServed": "Norte del Perú", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}], "founder": {"@type": "Person", "name": "Bruno Noriega Montenegro", "sameAs": "https://www.linkedin.com/in/bruno-renato-noriega-montenegro-b7b93b232"}, "parentOrganization": {"@type": "Organization", "name": "BMDT GROUP S.A.C.", "legalName": "BMDT GROUP S.A.C.", "taxID": "20616750012", "url": "https://bmdgroup.org.pe/"}, "sameAs": ["https://www.linkedin.com/company/139873966/", "https://www.linkedin.com/in/bruno-renato-noriega-montenegro-b7b93b232", "https://www.instagram.com/bmdconsulting.pe/", "https://www.tiktok.com/@bmdconsulting"]}</script>
 </head>
@@ -313,9 +325,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
   <div class="w hero-g">
     <div>
       <p class="tag">Consultoría comercial · Trujillo</p>
-      <span class="badge"><i></i>Próximos inicios: enero 2027</span>
-      <h1>Tu equipo puede vender más. <em>Calcula cuánto.</em></h1>
-      <p class="lead">Ordenamos tu sistema comercial y acompañamos a tu equipo hasta que los resultados se sostengan.</p>
+      <span class="badge"><i></i><span data-cms="hero.badge">Próximos inicios: enero 2027</span></span>
+      <h1 data-cms="hero.title">Tu equipo puede vender más. <em>Calcula cuánto.</em></h1>
+      <p class="lead" data-cms="hero.text">Ordenamos tu sistema comercial y acompañamos a tu equipo hasta que los resultados se sostengan.</p>
       <div class="hero-acts"><a class="btn" href="#agenda">Solicitar diagnóstico gratuito de 20 min</a><a class="btn ghost" href="#filosofia">Ver a Bruno en 2 minutos</a></div>
       <div class="trust">
         <div><b>20+</b><span>años en ventas B2B y B2C</span></div>
@@ -356,7 +368,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </section>
 <section id="servicios">
   <div class="w">
-    <div class="head"><p class="tag">Servicios</p><h2>Todo lo que tu empresa necesita para vender más, <em>en un solo equipo</em></h2><p class="lead">Elige por dónde empezar. En el diagnóstico gratuito vemos juntos qué frente te está costando más ventas.</p></div>
+    <div class="head"><p class="tag">Servicios</p><h2 data-cms="servicios.title">Todo lo que tu empresa necesita para vender más, <em>en un solo equipo</em></h2><p class="lead" data-cms="servicios.text">Elige por dónde empezar. En el diagnóstico gratuito vemos juntos qué frente te está costando más ventas.</p></div>
     <div class="sv6">
       <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Consultoría estratégica</h3><p>Detectamos los cuellos de botella de tu negocio y armamos el plan para crecer con orden.</p><ul><li>Diagnóstico de ventas, marketing y operación</li><li>Plan de trabajo con prioridades y metas</li><li>Acompañamiento semanal del dueño o gerente</li></ul><a class="btn ghost" href="#agenda" data-svc="Consultoría estratégica">Quiero un plan para mi empresa</a></article>
       <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><h3>Sistema de ventas</h3><p>Tu equipo vende con un mismo método, de la primera consulta al cierre.</p><ul><li>Guiones, objeciones y cierre</li><li>Ventas cruzadas y upselling</li><li>Seguimiento por WhatsApp y KPIs</li></ul><a class="btn ghost" href="#agenda" data-svc="Sistema de ventas">Quiero vender más</a></article>
@@ -373,7 +385,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </section>
 <section id="programas" class="alt"><span id="mentorias"></span>
   <div class="w">
-    <div class="head"><p class="tag">Programas para empresas</p><h2>Formación práctica para tu equipo, <em>con un indicador que se mide</em></h2><p style="color:var(--muted)">Diez programas en sesiones, dictados por Bruno Noriega en tu empresa o en vivo por videollamada. Cada sesión deja una herramienta lista para usar y una práctica con casos de tu negocio.</p></div>
+    <div class="head"><p class="tag">Programas para empresas</p><h2 data-cms="programas.title">Formación práctica para tu equipo, <em>con un indicador que se mide</em></h2><p style="color:var(--muted)" data-cms="programas.text">Diez programas en sesiones, dictados por Bruno Noriega en tu empresa o en vivo por videollamada. Cada sesión deja una herramienta lista para usar y una práctica con casos de tu negocio.</p></div>
     <div class="chips pgf" role="tablist" aria-label="Filtrar programas"><button class="on" data-f="todos">Todos</button><button data-f="ventas">Ventas</button><button data-f="habilidades">Habilidades</button><button data-f="liderazgo">Liderazgo</button></div>
     <div class="pgg"><article class="pg star" data-line="ventas"><p class="pl">Ventas · Programa insignia</p><h3>Venta Letal</h3><p>Venta consultiva con el Método BMD: del primer contacto al cierre.</p><p class="pm">5 sesiones · 10 a 12 h</p><a class="btn ghost" href="#agenda" data-svc="Venta Letal">Quiero este programa</a></article><article class="pg" data-line="ventas"><p class="pl">Ventas</p><h3>Negociación y Cierre B2B</h3><p>Defender el valor, intercambiar concesiones y cerrar acuerdos.</p><p class="pm">5 sesiones · 10 a 12 h</p><a class="btn ghost" href="#agenda" data-svc="Negociación y Cierre B2B">Quiero este programa</a></article><article class="pg" data-line="ventas"><p class="pl">Ventas</p><h3>Prospección por WhatsApp y Redes</h3><p>Conseguir clientes nuevos con tu celular, todos los días.</p><p class="pm">3 sesiones · 6 a 8 h</p><a class="btn ghost" href="#agenda" data-svc="Prospección por WhatsApp y Redes">Quiero este programa</a></article><article class="pg" data-line="ventas"><p class="pl">Ventas</p><h3>IA Aplicada a Ventas</h3><p>Vender más y mejor con asistentes de inteligencia artificial.</p><p class="pm">3 sesiones · 6 a 8 h</p><a class="btn ghost" href="#agenda" data-svc="IA Aplicada a Ventas">Quiero este programa</a></article><article class="pg" data-line="ventas"><p class="pl">Ventas</p><h3>Postventa y Servicio al Cliente</h3><p>Clientes que vuelven, recomiendan y compran más.</p><p class="pm">3 sesiones · 6 a 8 h</p><a class="btn ghost" href="#agenda" data-svc="Postventa y Servicio al Cliente">Quiero este programa</a></article><article class="pg" data-line="habilidades"><p class="pl">Habilidades</p><h3>Oratoria Comercial</h3><p>Hablar para convencer, presentar para vender.</p><p class="pm">5 sesiones · 10 a 12 h</p><a class="btn ghost" href="#agenda" data-svc="Oratoria Comercial">Quiero este programa</a></article><article class="pg" data-line="habilidades"><p class="pl">Habilidades</p><h3>Inteligencia Emocional y Manejo del Rechazo</h3><p>Manejar la presión y el rechazo para vender mejor.</p><p class="pm">5 sesiones · 10 a 12 h</p><a class="btn ghost" href="#agenda" data-svc="Inteligencia Emocional y Manejo del Rechazo">Quiero este programa</a></article><article class="pg" data-line="habilidades"><p class="pl">Habilidades</p><h3>Comunicación y Colaboración</h3><p>Habilidades blandas para equipos que deben lograr resultados.</p><p class="pm">5 sesiones · 10 a 12 h</p><a class="btn ghost" href="#agenda" data-svc="Comunicación y Colaboración">Quiero este programa</a></article><article class="pg" data-line="habilidades"><p class="pl">Habilidades</p><h3>Comunicación Asertiva y Escucha Activa</h3><p>Mensajes claros, relaciones de confianza y acuerdos verificables.</p><p class="pm">Taller · 90 minutos</p><a class="btn ghost" href="#agenda" data-svc="Comunicación Asertiva y Escucha Activa">Quiero este taller</a></article><article class="pg" data-line="liderazgo"><p class="pl">Liderazgo</p><h3>Liderazgo Estratégico BMD</h3><p>Desarrollar líderes capaces de generar resultados.</p><p class="pm">5 sesiones · 10 a 12 h</p><a class="btn ghost" href="#agenda" data-svc="Liderazgo Estratégico BMD">Quiero este programa</a></article></div>
     <div class="fic"><div><b>Duración</b><span>Sesiones de 2 a 2.5 h, en 3 a 5 semanas</span></div><div><b>Modalidad</b><span>Presencial en tu empresa o virtual en vivo</span></div><div><b>Grupo</b><span>Hasta 12 participantes</span></div><div><b>Medición</b><span>Un indicador del negocio, antes y después</span></div><div><b>Al cierre</b><span>Informe para la empresa y constancia por persona</span></div></div>
@@ -577,11 +589,17 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
   </div>
 </section>
 
+<section id="novedades" hidden>
+  <div class="w">
+    <div class="head"><p class="tag">Novedades</p><h2>Lo último de <em>BMD Consulting</em></h2></div>
+    <div class="cms-posts" data-cms-posts></div>
+  </div>
+</section>
 <section class="alt" id="agenda">
   <div class="w ag">
     <div>
       <p class="tag">El siguiente paso · Cupos limitados</p>
-      <h2 style="margin-top:12px">Solicita 20 minutos <em>con Bruno</em></h2>
+      <h2 style="margin-top:12px" data-cms="agenda.title">Solicita 20 minutos <em>con Bruno</em></h2>
       <ul>
         <li>3 hallazgos concretos sobre cómo vende tu equipo.</li>
         <li>Por dónde empezar, con números.</li>
@@ -594,6 +612,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
         <div><label for="a-n">Nombre</label><input id="a-n" autocomplete="name" placeholder="Tu nombre"></div>
         <div><label for="a-e">Empresa</label><input id="a-e" autocomplete="organization" placeholder="Tu empresa"></div>
       </div>
+      <div><label for="a-c">Celular / WhatsApp</label><input id="a-c" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XX XXX XXX"><input id="a-web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
       <div class="row">
         <div><label for="a-r">Rubro</label><select id="a-r"><option>Inmobiliaria</option><option>Restaurante / comida</option><option>Comercio / tienda</option><option>Empresa B2B</option><option>Condominio / asociación</option><option>Otro</option></select></div>
         <div><label for="a-m">Modalidad</label><select id="a-m"><option>Videollamada</option><option>Llamada</option><option>Presencial en Trujillo</option></select></div>
@@ -606,7 +625,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
       <div><label>Día preferido</label><div class="chips" id="a-days"></div></div>
       <div><label>Franja (hora de Perú)</label><div class="chips" id="a-hours"></div></div>
       <p class="sum" id="a-sum" aria-live="polite"></p>
-      <p class="err" id="a-err" hidden>Completa nombre, empresa, tamaño del equipo, ventas, día y franja.</p>
+      <p class="err" id="a-err" hidden>Completa nombre, empresa, celular, tamaño del equipo, ventas, día y franja.</p>
       <a class="btn" id="a-send" href="#" target="_blank" rel="noopener">Solicitar mi cupo por WhatsApp</a>
       <p class="note alt-c">¿Necesitas sábado o domingo, o prefieres hablar directo? Llama o escribe a Bruno al <a href="tel:+51933815686">933 815 686</a> · <a href="https://wa.me/51933815686?text=Hola%20Bruno%2C%20quiero%20coordinar%20un%20diagn%C3%B3stico%20comercial" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
@@ -614,7 +633,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </section>
 </main>
 
-<footer><div class="w fo"><span>© 2026 BMD Consulting · Parte de <a href="/">BMDT GROUP S.A.C.</a> · RUC 20616750012 · Trujillo, Perú · direcciongeneral@bmdgroup.org.pe</span><span><a href="/libro/">Libro</a> · <a href="https://www.linkedin.com/company/139873966/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/bmdconsulting.pe/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@bmdconsulting" target="_blank" rel="noopener">TikTok</a> · <a href="/sapia/">Sapia</a> · <a href="/servicios/">Servicios Generales</a> · <a href="/">BMDT Group</a> · <a href="/privacidad/">Privacidad</a></span></div></footer>
+<footer><div class="w fo"><span>© 2026 BMD Consulting · Parte de <a href="/">BMDT GROUP S.A.C.</a> · RUC 20616750012 · Trujillo, Perú · direcciongeneral@bmdgroup.org.pe</span><span><a href="/libro/">Libro</a> · <a href="https://www.linkedin.com/company/139873966/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/bmdconsulting.pe/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@bmdconsulting" target="_blank" rel="noopener">TikTok</a> · <a href="/sapia/">Sapia</a> · <a href="/servicios/">Servicios Generales</a> · <a href="/">BMDT Group</a> · <a href="/privacidad/">Privacidad</a> · <a class="adm" href="https://bmd-crm-app.onrender.com/web" rel="nofollow">Administrar</a></span></div></footer>
 <a class="waf" href="https://wa.me/51922529675?text=Hola%20BMD%20Consulting%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
 <script>
@@ -645,14 +664,14 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
   function rd(){var b=$("a-days");b.innerHTML="";days.forEach(function(x,i){if(!slots(x).length)return;b.appendChild(chip("<small>"+DI[x.getDay()]+"</small>"+x.getDate()+" "+ME[x.getMonth()],st.d===i,function(){st.d=i;st.h=null;rd();rh();upd()}))})}
   function rh(){var b=$("a-hours");b.innerHTML="";if(st.d===null){b.innerHTML='<span class="note">Primero elige un día.</span>';return}slots(days[st.d]).forEach(function(m){b.appendChild(chip(hm(m),st.h===m,function(){st.h=m;rh();upd()}))})}
   function upd(){
-    var x=days[st.d],t="Hola BMD Consulting, quiero solicitar un cupo para el diagnóstico comercial de 20 minutos.\nNombre: "+$("a-n").value.trim()+"\nEmpresa: "+$("a-e").value.trim()+"\nRubro: "+$("a-r").value+"\nEquipo: "+$("a-t").value+"\nVentas al mes: "+$("a-v").value+"\nModalidad: "+$("a-m").value+"\nMe interesa: "+$("a-s").value;
+    var x=days[st.d],t="Hola BMD Consulting, quiero solicitar un cupo para el diagnóstico comercial de 20 minutos.\nNombre: "+$("a-n").value.trim()+"\nEmpresa: "+$("a-e").value.trim()+"\nCelular: "+$("a-c").value.trim()+"\nRubro: "+$("a-r").value+"\nEquipo: "+$("a-t").value+"\nVentas al mes: "+$("a-v").value+"\nModalidad: "+$("a-m").value+"\nMe interesa: "+$("a-s").value;
     if(x&&st.h!==null){t+="\nPreferencia: "+DL[x.getDay()]+" "+x.getDate()+" de "+ME[x.getMonth()]+", "+hm(st.h)+" (hora de Perú)";$("a-sum").textContent="Solicitas: "+DL[x.getDay()]+" "+x.getDate()+" de "+ME[x.getMonth()]+", "+hm(st.h).toLowerCase()+". Sujeto a confirmación."}else{$("a-sum").textContent=""}
     if(usedCalc)t+="\n"+calcMsg;
     $("a-send").href="https://wa.me/51922529675?text="+encodeURIComponent(t);
   }
   $("calc-cta").addEventListener("click",function(){usedCalc=true;upd()});
-  ["a-n","a-e","a-r","a-m","a-t","a-v","a-s"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
-  $("a-send").addEventListener("click",function(e){if(!$("a-n").value.trim()||!$("a-e").value.trim()||!$("a-t").value||!$("a-v").value||st.d===null||st.h===null){e.preventDefault();$("a-err").hidden=false}else{$("a-err").hidden=true;if(window.bmdTrack)bmdTrack("Schedule",{rubro:$("a-r").value,servicio:$("a-s").value})}});
+  ["a-n","a-e","a-c","a-r","a-m","a-t","a-v","a-s"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
+  $("a-send").addEventListener("click",function(e){if(!$("a-n").value.trim()||!$("a-e").value.trim()||$("a-c").value.replace(/\D/g,"").length<9||!$("a-t").value||!$("a-v").value||st.d===null||st.h===null){e.preventDefault();$("a-err").hidden=false}else{$("a-err").hidden=true;if(window.bmdTrack)bmdTrack("Schedule",{rubro:$("a-r").value,servicio:$("a-s").value})}});
   $("calc-cta").addEventListener("click",function(){if(window.bmdTrack)bmdTrack("Lead",{origen:"calculadora"})});
   document.querySelectorAll("[data-svc]").forEach(function(a){a.addEventListener("click",function(){var v=a.getAttribute("data-svc"),sel=$("a-s");if(a.getAttribute("href")==="#agenda"){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===v){sel.selectedIndex=i}}upd();if(window.bmdTrack)bmdTrack("InteresServicio",{servicio:v})}})});
   rd();rh();calc();
@@ -693,5 +712,6 @@ var BMD_GA_ID = "";
 </script>
 <script async src="https://www.tiktok.com/embed.js"></script>
 <script>(function(){var b=document.querySelectorAll('.pgf button');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');var f=x.getAttribute('data-f');document.querySelectorAll('.pg').forEach(function(c){c.hidden=!(f==='todos'||c.getAttribute('data-line')===f)})})})})();</script>
+<script src="/assets/web-cms.js" data-site="consulting" defer></script>
 </body>
 </html>

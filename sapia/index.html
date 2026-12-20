@@ -230,6 +230,32 @@
 .xs-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold-l);font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;margin:14px 0 4px}
 .xs-badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
 @media (max-width:760px){.xs-qs,.xs-2,.xs-inc{grid-template-columns:1fr}.xs-sec{padding:4.5rem 5%}}
+  /* Formulario de contacto y novedades (panel Web de RENATA) */
+  .sf{max-width:640px;margin:2.6rem auto 0;text-align:left;display:grid;gap:1rem;background:rgba(6,16,31,.55);border:1px solid rgba(201,168,76,.22);padding:1.8rem}
+  .sf-t{font-family:var(--serif);font-size:1.5rem;color:var(--white);text-align:center;margin:0 auto .3rem !important}
+  .sf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .sf label{display:grid;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--gold-l)}
+  .sf input,.sf select,.sf textarea{font:inherit;font-size:.95rem;font-weight:400;letter-spacing:0;color:var(--white);background:var(--navy);border:1px solid rgba(201,168,76,.3);padding:.8rem .9rem;border-radius:2px;width:100%}
+  .sf input:focus,.sf select:focus,.sf textarea:focus{outline:none;border-color:var(--gold)}
+  .sf button{justify-content:center;border:0;cursor:pointer;font-family:var(--sans)}
+  .sf button:disabled{opacity:.6}
+  .sf .btn svg,#contacto .sf svg{width:18px;height:18px;fill:currentColor}
+  .sf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  #contacto .sf-msg{margin:0 auto !important;font-size:.92rem;text-align:center;min-height:1.2em}
+  #contacto .sf-msg.ok{color:#9BE3B9}
+  #contacto .sf-msg.err{color:#F3A6A6}
+  #contacto .sf-legal{margin:0 auto !important;font-size:.75rem;color:var(--gray);text-align:center}
+  @media(max-width:640px){.sf{padding:1.3rem}.sf-row{grid-template-columns:1fr}}
+  .cms-posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
+  .cms-post{background:var(--navy2);border:1px solid rgba(201,168,76,.16);display:flex;flex-direction:column;overflow:hidden}
+  .cms-post-img{height:200px;background:var(--navy3)}
+  .cms-post-img img{width:100%;height:100%;object-fit:cover}
+  .cms-post-body{padding:1.5rem;display:grid;gap:.6rem}
+  .cms-post-date{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .cms-post h3{font-size:1.5rem}
+  .cms-post p{color:#C9D1DD;font-size:.95rem}
+  .cms-post-link{color:var(--gold-l);font-weight:700;text-decoration:none;font-size:.9rem}
+  footer .adm{opacity:.55}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -280,9 +306,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="hero-bg" role="img" aria-label="Pórtico de ingreso de Colinas del Golf de noche"></div>
   <div class="hero-in reveal">
     <div class="tag">Sabiduría · Confianza · Patrimonio</div>
-    <div class="xs-badge"><i></i>Visitas guiadas a Colinas del Golf con movilidad gratis desde Trujillo</div>
-    <h1>Bienes raíces para construir <em>patrimonio</em> que trasciende</h1>
-    <p>Comercializamos proyectos inmobiliarios seleccionados en La Libertad: lotes de campo, lotes entre campo y playa, residenciales cerrados y departamentos de estreno. Te acompañamos desde la primera visita hasta la firma.</p>
+    <div class="xs-badge"><i></i><span data-cms="hero.badge">Visitas guiadas a Colinas del Golf con movilidad gratis desde Trujillo</span></div>
+    <h1 data-cms="hero.title">Bienes raíces para construir <em>patrimonio</em> que trasciende</h1>
+    <p data-cms="hero.text">Comercializamos proyectos inmobiliarios seleccionados en La Libertad: lotes de campo, lotes entre campo y playa, residenciales cerrados y departamentos de estreno. Te acompañamos desde la primera visita hasta la firma.</p>
     <div class="btns">
       <a class="btn btn-gold" href="https://wa.me/51915147367?text=Hola%2C%20quiero%20agendar%20una%20visita%20con%20Sapia" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Agenda tu visita</a>
       <a class="btn btn-line" href="#proyectos">Ver proyectos →</a>
@@ -324,7 +350,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section id="proyectos">
   <div class="reveal">
     <div class="tag">Proyectos</div>
-    <h2 style="margin-top:1rem">Elige dónde construir <em>tu patrimonio</em></h2>
+    <h2 style="margin-top:1rem" data-cms="proyectos.title">Elige dónde construir <em>tu patrimonio</em></h2>
   </div>
   <div class="proj-grid">
     <article class="proj reveal">
@@ -786,15 +812,39 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </div></section>
 
+<section id="novedades" hidden>
+  <div class="reveal on">
+    <div class="tag">Novedades</div>
+    <h2 style="margin-top:1rem">Lo último de <em>Sapia</em></h2>
+  </div>
+  <div class="cms-posts" data-cms-posts></div>
+</section>
+
 <section id="contacto">
   <div class="reveal">
     <div class="tag" style="justify-content:center">El siguiente paso</div>
-    <h2>Tu patrimonio empieza con <em>una visita</em></h2>
-    <p>Escríbenos por WhatsApp y coordina tu visita a cualquiera de nuestros proyectos.</p>
+    <h2 data-cms="contacto.title">Tu patrimonio empieza con <em>una visita</em></h2>
+    <p data-cms="contacto.text">Escríbenos por WhatsApp y coordina tu visita a cualquiera de nuestros proyectos.</p>
     <div class="btns">
       <a class="btn btn-gold" href="https://wa.me/51915147367?text=Hola%2C%20quiero%20agendar%20una%20visita%20con%20Sapia" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escribir por WhatsApp</a>
       <a class="btn btn-line" href="tel:+51915147367">Llamar al 915 147 367</a>
     </div>
+    <form id="sapia-form" class="sf" novalidate>
+      <p class="sf-t">¿Prefieres que te escribamos? Déjanos tus datos</p>
+      <div class="sf-row">
+        <label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre" required></label>
+        <label>Celular<input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XX XXX XXX" required></label>
+      </div>
+      <div class="sf-row">
+        <label>Proyecto de interés<select name="proyecto" id="sf-proyecto"><option value="">Aún no sé, quiero asesoría</option></select></label>
+        <label>Correo (opcional)<input name="email" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
+      </div>
+      <label>Mensaje (opcional)<textarea name="mensaje" rows="2" placeholder="¿Qué te gustaría saber?"></textarea></label>
+      <input name="web" class="sf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-gold" type="submit"><svg><use href="#wa"/></svg>Enviar y continuar por WhatsApp</button>
+      <p class="sf-msg" aria-live="polite"></p>
+      <p class="sf-legal">Usamos tus datos solo para responderte sobre nuestros proyectos. <a href="/privacidad/">Privacidad</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -818,7 +868,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <a href="/servicios/">BMD Servicios Generales</a>
     <a href="/">BMDT Group</a>
   </div>
-  <p class="legal">© 2026 Sapia Grupo Inmobiliario · Parte de <a href="/">BMDT GROUP S.A.C.</a> · RUC 20616750012. Imágenes, planos y áreas referenciales, sujetos a cambios por parte de cada desarrollador.</p>
+  <p class="legal">© 2026 Sapia Grupo Inmobiliario · Parte de <a href="/">BMDT GROUP S.A.C.</a> · RUC 20616750012. Imágenes, planos y áreas referenciales, sujetos a cambios por parte de cada desarrollador. · <a class="adm" href="https://bmd-crm-app.onrender.com/web" rel="nofollow">Administrar</a></p>
 </footer>
 
 <a class="wa" href="https://wa.me/51915147367?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20los%20proyectos%20de%20Sapia" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
@@ -848,5 +898,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
   addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 </script>
+<script src="/assets/web-cms.js" data-site="sapia" defer></script>
 </body>
 </html>
