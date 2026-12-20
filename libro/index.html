@@ -707,6 +707,20 @@
 
   .mentoria-extra { display: none; }
   .mentorias-grid.abierto .mentoria-extra { display: flex; flex-direction: column; }
+  /* Test: ¿Vendes por sistema o por emoción? */
+  .vt { background: var(--navy3); border: 1px solid rgba(201,168,76,.22); border-top: 2px solid var(--gold); padding: clamp(1.4rem,4vw,2.6rem); margin: 3rem 0; }
+  .vt-lead { color: var(--gray); margin: .6rem 0 1.6rem; max-width: 640px; }
+  .vt-block { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 1.4rem 0 .6rem; }
+  .vt-q { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid rgba(201,168,76,.12); }
+  .vt-q p { color: var(--white); line-height: 1.5; }
+  .vt-q .opts { display: flex; gap: .5rem; flex-shrink: 0; }
+  .vt-q button { font: inherit; font-weight: 700; font-size: .85rem; padding: .5rem 1rem; border: 1px solid rgba(201,168,76,.45); background: transparent; color: var(--gold-light); cursor: pointer; border-radius: 2px; min-width: 52px; }
+  .vt-q button.on { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .vt-res { margin-top: 1.8rem; padding: 1.6rem; background: var(--navy); border: 1px solid var(--gold); display: grid; gap: .8rem; justify-items: start; }
+  .vt-score { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .vt-res h3 { font-family: var(--serif); font-size: clamp(1.6rem,3.5vw,2.1rem); }
+  .vt-res p { color: var(--gray); line-height: 1.7; }
+  @media (max-width: 600px) { .vt-q { flex-direction: column; align-items: flex-start; gap: .6rem; } }
 </style>
 </head>
 <body>
@@ -828,6 +842,18 @@
           <p class="more">La historia completa, en el capítulo 5.</p>
         </article>
       </div>
+      <div class="vt" id="test">
+        <div class="section-tag">Test gratuito · 2 minutos</div>
+        <h3 class="lx-title" style="margin-top:.6rem">¿Vendes por sistema o por emoción?</h3>
+        <p class="vt-lead">Diez preguntas del capítulo 1 del libro. No es un examen: es un espejo. Responde con honestidad.</p>
+        <div class="vt-qs" id="vt-qs"></div>
+        <div class="vt-res" id="vt-res" hidden aria-live="polite">
+          <p class="vt-score" id="vt-score"></p>
+          <h3 id="vt-title"></h3>
+          <p id="vt-text"></p>
+          <a class="btn-primary" href="#capitulo" id="vt-cta">Recibe tu resultado y el capítulo 1 gratis</a>
+        </div>
+      </div>
       <div class="cap-gratis" id="capitulo">
         <div class="cap-form">
           <div class="section-tag">Capítulo 1 gratis</div>
@@ -843,7 +869,7 @@
           </form>
           <p class="cap-err" id="c-err" hidden>Escribe tu nombre, un número de 9 dígitos y acepta la política de privacidad.</p>
           <div><a class="btn-primary" id="c-send" href="#" target="_blank" rel="noopener">Leer el capítulo 1</a></div>
-          <p class="cap-ok" id="c-ok" hidden>Listo. Ya puedes leerlo, y en WhatsApp te llega el PDF.</p>
+          <p class="cap-ok" id="c-done" hidden>Listo. Ya puedes leerlo, y en WhatsApp te llega el PDF.</p>
         </div>
         <div>
           <div class="cap-lock" id="cap-lock"><b>Capítulo 1</b><span>Completa tus datos para desbloquear la lectura.</span></div>
@@ -994,12 +1020,58 @@ var BMD_GA_ID = "";
   [cn,cp].forEach(function(e){e.addEventListener("input",upd)});
   cs.addEventListener("click",function(e){
     if(!cn.value.trim()||cp.value.replace(/\D/g,"").length<9||!document.getElementById("c-ok").checked){e.preventDefault();document.getElementById("c-err").hidden=false;return}
-    document.getElementById("c-err").hidden=true;document.getElementById("c-ok").hidden=false;open();if(window.bmdTrack)bmdTrack("Lead",{origen:"capitulo-1"});
+    document.getElementById("c-err").hidden=true;document.getElementById("c-done").hidden=false;open();if(window.bmdTrack)bmdTrack("Lead",{origen:"capitulo-1"});
     try{localStorage.setItem("bmd-cap1","1")}catch(_){}
   });
   document.getElementById("free-form").addEventListener("submit",function(e){e.preventDefault()});
   try{if(localStorage.getItem("bmd-cap1")==="1")open()}catch(_){}
   upd();
+})();
+</script>
+<script>
+/* Test del libro + registro del lead en RENATA */
+(function(){
+  var API="https://bmd-crm-app.onrender.com/api/web/lead/libro";
+  var Q=[
+    ["Proceso",[["¿Tienes definido tu embudo comercial con números reales?",1],["¿Sabes tu tasa de conversión exacta?",1],["¿Validas presupuesto antes de presentar propuesta?",1],["¿Identificas siempre al decisor real?",1],["¿Defines el siguiente paso con fecha concreta?",1]]],
+    ["Mentalidad",[["¿Tu ritmo de trabajo cambia según cómo te sientes?",0],["¿Dependes de uno o dos clientes grandes?",0],["¿Confundes interés con intención de compra?",0],["¿Te frustras cuando no te responden?",0],["¿Tu proceso está solo en tu mente y no escrito?",0]]]
+  ];
+  var R={sistema:["Vendes por sistema","Tienes estructura: mides, validas y defines siguientes pasos. El libro te ayuda a sostenerla en los meses difíciles y a escalarla con tu equipo."],
+         transicion:["Estás en transición","Ya tienes partes del sistema, pero todavía hay momentos en que vendes por emoción. Esa incomodidad es buena señal: es justo donde el método empieza a dar resultados."],
+         emocion:["Vendes por emoción","Tienes energía y ganas, pero falta estructura. No es falta de talento: es falta de sistema. El capítulo 1 cuenta exactamente cómo Bruno pasó de ahí a vender con método."]};
+  var box=document.getElementById("vt-qs"); if(!box) return;
+  var ans={},n=0,html="";
+  Q.forEach(function(b){html+='<p class="vt-block">'+b[0]+'</p>';b[1].forEach(function(q){html+='<div class="vt-q" data-i="'+n+'" data-good="'+q[1]+'"><p>'+q[0]+'</p><div class="opts"><button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button></div></div>';n++})});
+  box.innerHTML=html;
+  window.BMD_TEST=null;
+  box.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-v]"); if(!b) return;
+    var q=b.closest(".vt-q"); q.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    ans[q.getAttribute("data-i")]=(b.getAttribute("data-v")===q.getAttribute("data-good"))?1:0;
+    q.dataset.r=b.getAttribute("data-v");
+    if(Object.keys(ans).length===n){
+      var p=0;for(var k in ans)p+=ans[k];
+      var key=p>=8?"sistema":p>=5?"transicion":"emocion";
+      document.getElementById("vt-score").textContent="Tu resultado: "+p+" de 10";
+      document.getElementById("vt-title").textContent=R[key][0];
+      document.getElementById("vt-text").textContent=R[key][1];
+      var res=document.getElementById("vt-res"); var first=res.hidden; res.hidden=false;
+      var resp=Array.prototype.map.call(box.querySelectorAll(".vt-q"),function(x){return x.dataset.r==="1"?"S":"N"}).join("");
+      window.BMD_TEST={resultado:R[key][0],puntaje:String(p),respuestas:resp};
+      if(first){res.scrollIntoView({behavior:"smooth",block:"center"});if(window.bmdTrack)bmdTrack("TestCompletado",{resultado:R[key][0],puntaje:p})}
+      var cs=document.getElementById("c-send"); if(cs) cs.dispatchEvent(new Event("bmd-upd"));
+    }
+  });
+  // Mensaje de WhatsApp con el resultado y registro del lead al pedir el capítulo
+  var cn=document.getElementById("c-name"),cp=document.getElementById("c-phone"),cs=document.getElementById("c-send");
+  if(!cs) return;
+  function wa(){var t=window.BMD_TEST;cs.href="https://wa.me/51922529675?text="+encodeURIComponent("Hola, BMD Consulting. Soy "+cn.value.trim()+" y quiero recibir el capítulo 1 gratis de Ventas en Frecuencia. Mi WhatsApp: "+cp.value.trim()+(t?". Mi resultado del test: "+t.resultado+" ("+t.puntaje+"/10)":""))}
+  [cn,cp].forEach(function(e){e.addEventListener("input",wa)}); cs.addEventListener("bmd-upd",wa); wa();
+  cs.addEventListener("click",function(e){
+    if(e.defaultPrevented) return;
+    var t=window.BMD_TEST||{};
+    try{fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({nombre:cn.value.trim(),celular:cp.value.trim(),resultado:t.resultado||"",puntaje:t.puntaje||"",respuestas:t.respuestas||""})}).catch(function(){})}catch(_){}
+  });
 })();
 </script>
 </body>
