@@ -202,8 +202,8 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 .tq{border-left:2px solid var(--gold);padding:6px 0 6px 20px;display:grid;gap:10px;align-content:start}
 .tq p{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.35}
 .tq span{font-size:.8rem;color:var(--muted)}
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:900px){.team{grid-template-columns:1fr 1fr}}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.team{grid-template-columns:1fr 1fr}.tm:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:480px){.team{grid-template-columns:1fr}}
 .tm{display:grid;gap:6px;align-content:start;text-align:center;justify-items:center}
 .tm img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--gold);margin-bottom:6px}
@@ -555,6 +555,7 @@ footer .adm{opacity:.55}
       <div class="tm"><img src="/assets/image-06.jpg" alt="María Fernanda Monchéss"><h3>María Fernanda Monchéss</h3><small>Broker inmobiliaria</small><p>+11 años en el sector inmobiliario. Actualmente Gerente Comercial de Sapia Grupo Inmobiliario.</p></div>
       <div class="tm"><img src="/assets/image-05.png" alt="Marco Cerna"><h3>Marco H. Cerna V.</h3><small>Contador Público Colegiado</small><p>+12 años en tributación, contabilidad y planillas.</p></div>
       <div class="tm"><img src="/assets/image-07.jpg" alt="Arturo Alva"><h3>Arturo Alva</h3><small>Coordinador Comercial</small><p>Formación de equipos con el método Venta Letal.</p></div>
+      <div class="tm"><img src="/assets/equipo-renzo-medina.jpg" alt="Renzo Medina"><h3>Renzo Medina</h3><small>Abogado Colegiado · Derecho Inmobiliario</small><p>10 años de experiencia. Universidad César Vallejo, con Maestría en Derecho de la Empresa. Especialista en derecho inmobiliario, hipotecario y financiero, negociación y resolución de conflictos.</p></div>
     </div>
   </div>
 </section>
